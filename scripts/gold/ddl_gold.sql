@@ -29,10 +29,10 @@ SELECT
 	ci.cst_firstname AS first_name,
 	ci.cst_lastname AS last_name,
 	la.cntry AS country,
-	ci.cst_marital_status,
+	ci.cst_marital_status AS marital_status,
 	CASE WHEN ci.cst_gndr != 'n/a' THEN ci.cst_gndr -- data integration: CRM is the master for gender info.
 		ELSE COALESCE(ca.gen, 'n/a')
-	END AS marital_status,
+	END AS gender,
 	ca.bdate AS birthdate,
 	ci.cst_create_date AS create_date
 FROM [silver].[crm_cust_info] ci
